@@ -688,3 +688,40 @@ body { background: linear-gradient(180deg, #f2faff 0%, #fbfdfe 36%, #f4faff 100%
     .photobooth-info h3 { font-size: 19px; }
     .photobooth-info-meta { gap: 14px 20px; }
 }
+
+
+/* ===== FIX VIDEO YOUTUBE: iframe memenuhi card dan tepat di tengah ===== */
+.video-shell {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.video-shell iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    object-fit: contain;
+}
+
+/* Pastikan card video Opening dan Kunjungan Kasih tetap proporsional */
+.opening-shell,
+.visit-video-block .video-shell {
+    aspect-ratio: 16 / 9;
+}
+
+/* Tampilan HP */
+@media (max-width: 640px) {
+    .opening-shell,
+    .visit-video-block .video-shell {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+}
