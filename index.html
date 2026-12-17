@@ -12,75 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/logo-nhkbp-purwakarta.png">
     <link rel="stylesheet" href="style.css">
-    <style id="revisi-layout-beranda">
-        /* Beranda: waktu dan lokasi tersusun dalam dua baris yang rapi */
-        .hero-meta {
-            width: min(100%, 560px) !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            gap: 12px !important;
-            margin: 30px auto 0 !important;
-        }
-        .hero-meta .hero-meta-row {
-            display: grid !important;
-            grid-template-columns: 38px 78px minmax(0, 1fr) !important;
-            align-items: center !important;
-            justify-content: initial !important;
-            gap: 10px !important;
-            text-align: left !important;
-            padding: 11px 15px !important;
-            border: 1px solid #e1ebef !important;
-            border-radius: 13px !important;
-            background: rgba(255,255,255,.78) !important;
-        }
-        .hero-meta .meta-icon {
-            width: 34px !important; height: 34px !important;
-            display: grid !important; place-items: center !important;
-            margin: 0 !important; border-radius: 10px !important;
-            background: #eaf5f9 !important; color: #9b8147 !important;
-        }
-        .hero-meta .hero-meta-row small {
-            text-align: left !important; font-size: 9px !important;
-            font-weight: 800 !important; letter-spacing: .12em !important;
-            color: #8a969c !important;
-        }
-        .hero-meta .hero-meta-row b {
-            text-align: left !important; font-size: 12px !important;
-            line-height: 1.45 !important; color: #294554 !important;
-        }
-        /* Pengurus inti: tiga nama sejajar dalam satu baris */
-        #committeeGrid > .division-card:first-child ul {
-            display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            column-gap: 10px !important;
-            align-items: start !important;
-        }
-        #committeeGrid > .division-card:first-child li {
-            min-width: 0 !important;
-            font-size: 9px !important;
-            line-height: 1.45 !important;
-            overflow-wrap: anywhere !important;
-        }
-        @media (max-width: 640px) {
-            .hero-meta { width: 100% !important; gap: 9px !important; }
-            .hero-meta .hero-meta-row {
-                grid-template-columns: 34px 64px minmax(0, 1fr) !important;
-                gap: 8px !important; padding: 9px 10px !important;
-            }
-            .hero-meta .meta-icon { width: 30px !important; height: 30px !important; }
-            .hero-meta .hero-meta-row small { font-size: 8px !important; }
-            .hero-meta .hero-meta-row b { font-size: 10px !important; }
-            #committeeGrid > .division-card:first-child ul {
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                column-gap: 6px !important;
-            }
-            #committeeGrid > .division-card:first-child li {
-                font-size: 8px !important; padding: 7px 0 !important;
-            }
-        }
-    </style>
-
 </head>
 
 <body>
@@ -99,10 +30,11 @@
             <div class="hero-copy">
                 <div class="eyebrow"><i></i> SABTU, 19 DESEMBER 2026 <i></i></div>
                 <p class="hero-overline">PERAYAAN NATAL NAPOSO BULUNG</p>
+                <h1>Terang di<br><em>Tengah Kegelapan</em></h1>
                 <p class="hero-verse">"Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya."</p><span class="verse-ref">YOHANES 1:5</span>
                 <div class="hero-meta">
-                    <div class="hero-meta-row"><span class="meta-icon">◷</span><small>WAKTU</small><b>18.00 WIB – Selesai</b></div>
-                    <div class="hero-meta-row"><span class="meta-icon">⌖</span><small>LOKASI</small><b>Gereja HKBP Purwakarta</b></div>
+                    <div><span class="meta-icon">◷</span><span><small>WAKTU</small><b>18.00 WIB – Selesai</b></span></div>
+                    <div><span class="meta-icon">⌖</span><span><small>LOKASI</small><b>Gereja HKBP Purwakarta</b></span></div>
                 </div>
             </div>
             <div class="hero-art">
@@ -124,14 +56,9 @@
         </section>
         <section class="theme-section section-wrap">
             <div class="theme-icon"><img src="assets/logo-nhkbp-purwakarta.png" alt="Logo NHKBP Purwakarta" style="width:78%;height:78%;object-fit:contain;display:block;margin:auto;"></div>
-            <div class="theme-content">
-                <span class="kicker">TEMA NATAL 2026</span>
-                <h2>Terang itu bercahaya di dalam kegelapan<br>dan kegelapan itu tidak menguasainya.</h2>
-                <b class="theme-verse">Yohanes 1:5</b>
-                <span class="gold-rule"></span>
-                <span class="kicker">SUBTEMA</span>
-                <p>Melalui Perayaan Natal, Naposo HKBP Purwakarta dipanggil menjadi terang bagi sesama: menyalakan harapan bagai lilin, menyinari tanpa kehilangan terangnya.</p>
-            </div>
+            <div class="theme-content"><span class="kicker">TEMA NATAL 2026</span>
+                <h2>Terang itu bercahaya di dalam kegelapan<br>dan kegelapan itu tidak menguasainya.</h2><span class="gold-rule"></span><span class="kicker">SUBTEMA</span>
+                <p>Melalui Perayaan Natal, Naposo HKBP Purwakarta dipanggil menjadi terang bagi sesama: menyalakan harapan bagai lilin, menyinari tanpa kehilangan terangnya.</p><b class="theme-verse">Yohanes 1:5</b></div>
         </section>
         <section class="quick-links section-wrap">
             <div class="section-title">
@@ -147,7 +74,7 @@
         </section>
         <section class="paper-section section-wrap" id="kertas">
             <div class="section-title">
-                <div><span class="kicker">DOKUMEN ACARA PERAYAAN</span>
+                <div><span class="kicker">DOKUMEN RESMI PERAYAAN</span>
                     <h2>Kertas <em>Acara</em></h2>
                     <p>Seluruh isi PDF asli ditampilkan langsung di bawah ini.</p>
                 </div><span class="section-mark">02 / PDF</span></div>
@@ -203,7 +130,7 @@
     </main>
     <footer class="footer"><img src="assets/logo-nhkbp-purwakarta.png" alt="Logo NHKBP Purwakarta">
         <p>Terang di Tengah Kegelapan</p><span>YOHANES 1:5 · NATAL NHKBP PURWAKARTA 2026</span>
-        <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta?jplx=MWJkaXQxMW9oeXZtMw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9678; Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta?_r=1&amp;_t=ZS-9CIY8cGSQDP" target="_blank" rel="noopener noreferrer" aria-label="TikTok">&#9835; TikTok</a></div><small>© 2026 Pandapotan Sitorus. ALL RIGHTS RESERVED.</small></footer>
+        <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta?jplx=MWJkaXQxMW9oeXZtMw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9678; Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta?_r=1&amp;_t=ZS-9CIY8cGSQDP" target="_blank" rel="noopener noreferrer" aria-label="TikTok">&#9835; TikTok</a></div><small>© 2026 NHKBP PURWAKARTA. ALL RIGHTS RESERVED.</small></footer>
 
     <script src="script.js"></script>
 
