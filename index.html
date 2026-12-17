@@ -12,6 +12,84 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/logo-nhkbp-purwakarta.png">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-subtheme {
+            max-width: 680px;
+            margin: 18px 0 0;
+            padding-top: 15px;
+            border-top: 1px solid rgba(77, 119, 145, .22);
+        }
+        .hero-subtheme .subtheme-label {
+            display: block;
+            margin-bottom: 7px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #7895a8;
+        }
+        .hero-subtheme p {
+            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(15px, 1.55vw, 18px);
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.65;
+            color: #354e60;
+        }
+        @media (max-width: 600px) {
+            .hero-meta {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px !important;
+                width: 100%;
+                align-items: stretch;
+            }
+            .hero-meta-row {
+                display: grid !important;
+                grid-template-columns: 22px minmax(0, 1fr);
+                grid-template-rows: auto auto;
+                align-content: start;
+                align-items: center;
+                gap: 3px 6px;
+                min-width: 0;
+                padding: 10px 8px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, .62);
+                border: 1px solid rgba(91, 132, 155, .16);
+            }
+            .hero-meta-row .meta-icon {
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                align-self: center;
+                font-size: 17px;
+            }
+            .hero-meta-row small {
+                grid-column: 2;
+                grid-row: 1;
+                font-size: 9px;
+                letter-spacing: 1.2px;
+                line-height: 1.2;
+            }
+            .hero-meta-row b {
+                grid-column: 2;
+                grid-row: 2;
+                min-width: 0;
+                font-size: clamp(10px, 2.8vw, 12px);
+                line-height: 1.35;
+                overflow-wrap: anywhere;
+            }
+            .hero-subtheme {
+                margin-top: 15px;
+                padding-top: 12px;
+            }
+            .hero-subtheme p {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -32,6 +110,10 @@
                 <p class="hero-overline">PERAYAAN NATAL NAPOSO BULUNG</p>
                 <h1>Terang di<br><em>Tengah Kegelapan</em></h1>
                 <p class="hero-verse">"Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya."</p><span class="verse-ref">YOHANES 1:5</span>
+                <div class="hero-subtheme">
+                    <span class="subtheme-label">SUBTEMA</span>
+                    <p>Melalui Perayaan Natal, Naposo HKBP Purwakarta dipanggil menjadi terang bagi sesama: menyalakan harapan bagai lilin, menyinari tanpa kehilangan terangnya.</p>
+                </div>
                 <div class="hero-meta">
                     <div class="hero-meta-row"><span class="meta-icon">◷</span><small>WAKTU</small><b>18.00 WIB – Selesai</b></div>
                     <div class="hero-meta-row"><span class="meta-icon">⌖</span><small>LOKASI</small><b>Gereja HKBP Purwakarta</b></div>
@@ -52,21 +134,6 @@
                 </div><span class="section-mark">01 / VIDEO</span></div>
             <div class="video-shell opening-shell"><video controls playsinline preload="metadata" poster="assets/logo-nhkbp-purwakarta.png"><source src="assets/video/opening.mp4" type="video/mp4">Browser tidak mendukung video.</video>
                 <div class="video-placeholder"><img class="video-thumb-logo" src="assets/logo-nhkbp-purwakarta.png" alt="Logo NHKBP Purwakarta"><span class="play-button">&#9654;</span><b>Opening Natal NHKBP Purwakarta</b><small>Video opening akan ditampilkan di sini</small></div>
-            </div>
-        </section>
-        <section class="theme-section section-wrap">
-    <div class="theme-icon">
-        <img src="assets/logo-nhkbp-purwakarta.png"
-             alt="Logo NHKBP Purwakarta">
-    </div>
-
-            <div class="theme-content">
-                <span class="kicker">SUBTEMA</span>
-                <p class="theme-description">
-                    Melalui Perayaan Natal, Naposo HKBP Purwakarta dipanggil
-                    menjadi terang bagi sesama: menyalakan harapan bagai lilin,
-                    menyinari tanpa kehilangan terangnya.
-                </p>
             </div>
         </section>
         <section class="quick-links section-wrap">
