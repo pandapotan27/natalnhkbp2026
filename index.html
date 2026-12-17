@@ -88,13 +88,27 @@
                 line-height: 1.6;
             }
         }
-        .countdown {
+        .hero-date-countdown {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 20px auto 22px;
+        }
+        .hero-date-countdown .eyebrow {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+            margin: 0 0 12px;
+        }
+        .hero-date-countdown .countdown {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: center;
             gap: 12px;
-            margin: 16px 0 22px;
-            width: fit-content;
+            margin: 0;
+            width: 100%;
         }
         .countdown-unit {
             display: flex;
@@ -143,20 +157,22 @@
     <main id="home">
         <section class="hero section-wrap">
             <div class="hero-copy">
-                <div class="eyebrow"><i></i> SABTU, 19 DESEMBER 2026 <i></i></div>
-                <div class="countdown" id="countdown" aria-label="Hitung mundur menuju Natal">
-                    <div class="countdown-unit"><strong id="countdownHours">00</strong><span>JAM</span></div>
-                    <i>:</i>
-                    <div class="countdown-unit"><strong id="countdownMinutes">00</strong><span>MENIT</span></div>
-                    <i>:</i>
-                    <div class="countdown-unit"><strong id="countdownSeconds">00</strong><span>DETIK</span></div>
-                </div>
                 <p class="hero-overline">PERAYAAN NATAL NAPOSO BULUNG</p>
                 <h1>Terang di<br><em>Tengah Kegelapan</em></h1>
                 <p class="hero-verse">"Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya."</p><span class="verse-ref">YOHANES 1:5</span>
                 <div class="hero-subtheme">
                     <span class="subtheme-label">SUBTEMA</span>
                     <p>Melalui Perayaan Natal, Naposo HKBP Purwakarta dipanggil menjadi terang bagi sesama: menyalakan harapan bagai lilin, menyinari tanpa kehilangan terangnya.</p>
+                </div>
+                <div class="hero-date-countdown">
+                    <div class="eyebrow"><i></i> SABTU, 19 DESEMBER 2026 <i></i></div>
+                    <div class="countdown" id="countdown" aria-label="Hitung mundur menuju Natal">
+                        <div class="countdown-unit"><strong id="countdownHours">00</strong><span>JAM</span></div>
+                        <i>:</i>
+                        <div class="countdown-unit"><strong id="countdownMinutes">00</strong><span>MENIT</span></div>
+                        <i>:</i>
+                        <div class="countdown-unit"><strong id="countdownSeconds">00</strong><span>DETIK</span></div>
+                    </div>
                 </div>
                 <div class="hero-meta">
                     <div class="hero-meta-row"><span class="meta-icon">◷</span><small>WAKTU</small><b>18.00 WIB – Selesai</b></div>
