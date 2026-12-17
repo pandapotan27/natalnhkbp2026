@@ -88,6 +88,43 @@
                 line-height: 1.6;
             }
         }
+        .countdown {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            margin: 16px 0 22px;
+            width: fit-content;
+        }
+        .countdown-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 54px;
+            gap: 3px;
+        }
+        .countdown-unit strong {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(23px, 3vw, 30px);
+            line-height: 1;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: #354e60;
+        }
+        .countdown-unit span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #7895a8;
+        }
+        .countdown > i {
+            font-size: 22px;
+            font-style: normal;
+            font-weight: 600;
+            color: #9bb1bf;
+            padding-bottom: 12px;
+        }
     </style>
 
 </head>
@@ -107,6 +144,13 @@
         <section class="hero section-wrap">
             <div class="hero-copy">
                 <div class="eyebrow"><i></i> SABTU, 19 DESEMBER 2026 <i></i></div>
+                <div class="countdown" id="countdown" aria-label="Hitung mundur menuju Natal">
+                    <div class="countdown-unit"><strong id="countdownHours">00</strong><span>JAM</span></div>
+                    <i>:</i>
+                    <div class="countdown-unit"><strong id="countdownMinutes">00</strong><span>MENIT</span></div>
+                    <i>:</i>
+                    <div class="countdown-unit"><strong id="countdownSeconds">00</strong><span>DETIK</span></div>
+                </div>
                 <p class="hero-overline">PERAYAAN NATAL NAPOSO BULUNG</p>
                 <h1>Terang di<br><em>Tengah Kegelapan</em></h1>
                 <p class="hero-verse">"Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya."</p><span class="verse-ref">YOHANES 1:5</span>
@@ -207,6 +251,31 @@
     <footer class="footer"><img src="assets/logo-nhkbp-purwakarta.png" alt="Logo NHKBP Purwakarta">
         <p>Terang di Tengah Kegelapan</p><span>YOHANES 1:5 · NATAL NHKBP PURWAKARTA 2026</span>
         <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta?jplx=MWJkaXQxMW9oeXZtMw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9678; Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta?_r=1&amp;_t=ZS-9CIY8cGSQDP" target="_blank" rel="noopener noreferrer" aria-label="TikTok">&#9835; TikTok</a></div><small>© 2026 Pandapotan Sitorus. ALL RIGHTS RESERVED.</small></footer>
+
+<script>
+(function () {
+    const targetDate = new Date("2026-12-19T18:00:00+07:00").getTime();
+    const hoursEl = document.getElementById("countdownHours");
+    const minutesEl = document.getElementById("countdownMinutes");
+    const secondsEl = document.getElementById("countdownSeconds");
+
+    function updateCountdown() {
+        const remaining = Math.max(0, targetDate - Date.now());
+        const hours = Math.floor(remaining / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minutesEl.textContent = String(minutes).padStart(2, "0");
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+
+        if (remaining <= 0) clearInterval(countdownTimer);
+    }
+
+    updateCountdown();
+    const countdownTimer = setInterval(updateCountdown, 1000);
+})();
+</script>
 
     <script src="script.js"></script>
 
