@@ -14,8 +14,10 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .hero-subtheme {
+            width: 100%;
             max-width: 680px;
-            margin: 18px 0 0;
+            margin: 18px auto 0;
+            text-align: center;
             padding-top: 15px;
             border-top: 1px solid rgba(77, 119, 145, .22);
         }
@@ -132,6 +134,22 @@
             letter-spacing: 1.5px;
             color: #7895a8;
         }
+        .countdown.is-the-day {
+            min-height: 42px;
+        }
+        .the-day-label {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(30px, 4vw, 42px);
+            font-weight: 700;
+            letter-spacing: .2em;
+            color: #a98c4b;
+            text-shadow: 0 5px 22px rgba(197,166,91,.18);
+            animation: theDayReveal .8s ease both;
+        }
+        @keyframes theDayReveal {
+            from { opacity: 0; transform: translateY(8px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
         .countdown > i {
             font-size: 22px;
             font-style: normal;
@@ -204,9 +222,10 @@
             </div>
             <div class="link-grid"><a class="link-card blue" href="#kertas"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.75h7l4 4v12.5H7z"/><path d="M14 3.75v4h4M10 12h5M10 15.5h5"/></svg></span><span><b>Kertas Acara</b><small>Baca dan unduh PDF lengkap</small></span><i>↗</i></a>
                 <a class="link-card gold" href="#kunjungan"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m5 17 5-5 3.5 3 2.5-2 3 4"/></svg></span><span><b>Dokumentasi Kunjungan Kasih</b><small>10 momen dalam foto</small></span><i>↗</i></a>
-                <a class="link-card silver" id="afterMovieLink" href="ISI_LINK_GOOGLE_DRIVE" target="_blank" rel="noopener"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span><b>After Movie</b><small>Video kenangan perayaan</small></span><i>↗</i></a>
-                <a class="link-card dark" id="photoboothLink" href="#"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span><b>Softfile Photobooth</b><small>Buka tautan softfile photobooth</small></span><i>↗</i></a>
+                <a class="link-card silver" id="afterMovieLink" href="https://drive.google.com/drive/folders/1aZO2Gs-plfKAIguS0CuxaiqUNmgA2jlR" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span><b>Dokumentasi Hari H</b><small>Foto dan video perayaan Natal</small></span><i>↗</i></a>
+                <a class="link-card dark" id="photoboothLink" href="https://drive.google.com/drive/folders/1aZO2Gs-plfKAIguS0CuxaiqUNmgA2jlR" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span><b>Softfile Photobooth</b><small>Buka tautan softfile photobooth</small></span><i>↗</i></a>
             </div>
+            <p class="documentation-note">Dokumentasi foto, video, dan photobooth akan tersedia maksimal H+3 Natal.</p>
         </section>
         <section class="paper-section section-wrap" id="kertas">
             <div class="section-title">
@@ -216,11 +235,11 @@
                 </div><span class="section-mark">02 / PDF</span></div>
             <div class="pdf-toolbar">
                 <div class="pdf-label"><span class="pdf-badge">PDF</span><span><b>Acara Natal Naposo Bulung</b><small>HKBP Purwakarta Resort Purwakarta · 7 halaman</small></span></div>
-                <div class="pdf-actions"><a href="assets/kertas-acara-natal-2026.pdf" target="_blank" rel="noopener">Buka penuh ↗</a><a class="download-link" href="assets/kertas-acara-natal-2026.pdf" download>&#8595; Unduh PDF</a></div>
             </div>
             <div class="pdf-viewer pdfjs-viewer" id="pdfViewer" aria-label="Pratinjau Kertas Acara Natal">
                 <div class="pdf-loading" id="pdfLoading">Memuat kertas acara...</div>
             </div>
+            <div class="pdf-actions pdf-actions-below"><a href="assets/kertas-acara-natal-2026.pdf" target="_blank" rel="noopener">Lihat penuh ↗</a><a class="download-link" href="assets/kertas-acara-natal-2026.pdf" download>&#8595; Unduh PDF</a></div>
             <p class="pdf-note">Geser ke bawah untuk membaca seluruh halaman kertas acara.</p>
         </section>
         <section class="visit-section section-wrap" id="kunjungan">
@@ -266,17 +285,26 @@
     </main>
     <footer class="footer"><img src="assets/logo-nhkbp-purwakarta.png" alt="Logo NHKBP Purwakarta">
         <p>Terang di Tengah Kegelapan</p><span>YOHANES 1:5 · NATAL NHKBP PURWAKARTA 2026</span>
-        <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta?jplx=MWJkaXQxMW9oeXZtMw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9678; Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta?_r=1&amp;_t=ZS-9CIY8cGSQDP" target="_blank" rel="noopener noreferrer" aria-label="TikTok">&#9835; TikTok</a></div><small>© 2026 Pandapotan Sitorus. ALL RIGHTS RESERVED.</small></footer>
+        <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta?jplx=MWJkaXQxMW9oeXZtMw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.5" r="1"/></svg> Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta?_r=1&amp;_t=ZS-9CIY8cGSQDP" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.14"/><path d="M14 3c.5 3.1 2.3 5 5 5.4"/></svg> TikTok</a></div><small>© 2026 Pandapotan Sitorus. ALL RIGHTS RESERVED.</small></footer>
 
 <script>
 (function () {
-    const targetDate = new Date("2026-12-19T18:00:00+07:00").getTime();
+    // MODE TEST: ubah ke 2026-12-19T18:00:00+07:00 setelah pengujian selesai.
+    const targetDate = new Date("2026-12-17T23:05:00+07:00").getTime();
+    const countdownEl = document.getElementById("countdown");
     const hoursEl = document.getElementById("countdownHours");
     const minutesEl = document.getElementById("countdownMinutes");
     const secondsEl = document.getElementById("countdownSeconds");
+    let countdownTimer;
 
     function updateCountdown() {
-        const remaining = Math.max(0, targetDate - Date.now());
+        const remaining = targetDate - Date.now();
+        if (remaining <= 0) {
+            countdownEl.innerHTML = '<div class="the-day-label">THE DAY</div>';
+            countdownEl.classList.add("is-the-day");
+            if (countdownTimer) clearInterval(countdownTimer);
+            return;
+        }
         const hours = Math.floor(remaining / 3600000);
         const minutes = Math.floor((remaining % 3600000) / 60000);
         const seconds = Math.floor((remaining % 60000) / 1000);
@@ -285,11 +313,10 @@
         minutesEl.textContent = String(minutes).padStart(2, "0");
         secondsEl.textContent = String(seconds).padStart(2, "0");
 
-        if (remaining <= 0) clearInterval(countdownTimer);
     }
 
     updateCountdown();
-    const countdownTimer = setInterval(updateCountdown, 1000);
+    countdownTimer = setInterval(updateCountdown, 1000);
 })();
 </script>
 
