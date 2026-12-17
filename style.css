@@ -551,3 +551,36 @@ button, a {
     margin-top: 12px;
     max-width: 680px;
 }
+
+/* Pengurus Inti: satu kolom dan tiga baris */
+.core-member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+.core-member {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.core-position {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #71869a;
+}
+
+.core-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #263b50;
+}
