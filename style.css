@@ -601,3 +601,22 @@ button, a {
     line-height: 1.6;
     font-weight: 400;
 }
+
+/* Logo loading tanpa lingkaran putih */
+.site-loader .loader-emblem {
+    width: 142px;
+    height: 142px;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    display: grid;
+    place-items: center;
+}
+
+.site-loader .loader-emblem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
