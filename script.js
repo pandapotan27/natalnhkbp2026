@@ -124,18 +124,54 @@ carousel.addEventListener("mouseleave", restartAutoSlide);
 showPhoto(0);
 restartAutoSlide();
 
+
 // Susunan panitia
 const committeeGrid = document.getElementById("committeeGrid");
+
 committees.forEach((division, index) => {
     const card = document.createElement("article");
     card.className = "division-card";
-    const coordinator = division.coordinator ?
-        `<p class="coordinator-label">KOORDINATOR</p><p class="coordinator-name">${division.coordinator}</p>` :
-        "";
-    const members = division.members.map(name => `<li>${name}</li>`).join("");
-    card.innerHTML = `<span class="division-icon">✧</span><p class="division-number">DIVISI ${String(index + 1).padStart(2, "0")}</p><h3>${division.division}</h3>${coordinator}<p class="member-label">${division.coordinator ? "ANGGOTA" : "SUSUNAN PENGURUS"}</p><ul>${members}</ul>`;
+
+    // Pengurus Inti: satu kolom, tiga baris
+    if (division.division === "Pengurus Inti") {
+        const members = division.members.map(name => {
+            const [position, person] = name.split(" — ");
+
+            return `
+                <li class="core-member">
+                    <span class="core-position">${position}</span>
+                    <b class="core-name">${person}</b>
+                </li>
+            `;
+        }).join("");
+
+        card.classList.add("core-card");
+        card.innerHTML = `
+            <span class="division-icon">✧</span>
+            <p class="division-number">DIVISI ${String(index + 1).padStart(2, "0")}</p>
+            <h3>${division.division}</h3>
+            <ul class="core-member-list">${members}</ul>
+        `;
+    } else {
+        const coordinator = division.coordinator ?
+            `<p class="coordinator-label">KOORDINATOR</p>
+             <p class="coordinator-name">${division.coordinator}</p>` : "";
+
+        const members = division.members.map(name => `<li>${name}</li>`).join("");
+
+        card.innerHTML = `
+            <span class="division-icon">✧</span>
+            <p class="division-number">DIVISI ${String(index + 1).padStart(2, "0")}</p>
+            <h3>${division.division}</h3>
+            ${coordinator}
+            <p class="member-label">ANGGOTA</p>
+            <ul>${members}</ul>
+        `;
+    }
+
     committeeGrid.appendChild(card);
 });
+
 
 // Video placeholder otomatis hilang jika video berhasil dimuat.
 document.querySelectorAll(".video-shell video").forEach(video => {
