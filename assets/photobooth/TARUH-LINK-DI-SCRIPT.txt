@@ -1,0 +1,1 @@
+Link softfile photobooth diatur pada bagian LINKS di script.js

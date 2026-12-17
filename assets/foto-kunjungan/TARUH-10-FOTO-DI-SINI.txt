@@ -1,0 +1,2 @@
+Masukkan 10 foto dokumentasi kunjungan kasih ke folder ini.
+Nama file yang digunakan: foto-01.jpg sampai foto-10.jpg (atau sesuaikan di script.js).
