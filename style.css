@@ -634,10 +634,11 @@ body { background: linear-gradient(180deg, #f2faff 0%, #fbfdfe 36%, #f4faff 100%
 .hero-subtheme .subtheme-label, .hero-subtheme p { text-align: center !important; }
 .pdf-viewer.pdfjs-viewer {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
-  width: 100%; height: auto !important; min-height: 0 !important;
-  max-height: none !important; overflow: visible !important;
+  width: 100%; height: 680px !important; min-height: 0 !important;
+  max-height: 75vh !important; overflow-y: auto !important; overflow-x: hidden !important;
   padding: 16px; background: #eaf3f7; border: 1px solid #dce7eb;
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 16px 16px; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #9bbdcb #eaf3f7;
 }
 .pdfjs-viewer .pdf-page {
   width: 100%; display: flex; justify-content: center; overflow: visible;
@@ -651,7 +652,7 @@ body { background: linear-gradient(180deg, #f2faff 0%, #fbfdfe 36%, #f4faff 100%
 .social-links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .social-links svg .social-dot { fill: currentColor; stroke: none; }
 @media (max-width: 640px) {
-  .pdf-viewer.pdfjs-viewer { padding: 8px; gap: 10px; }
+  .pdf-viewer.pdfjs-viewer { height: 68vh !important; max-height: 680px !important; min-height: 420px !important; padding: 8px; gap: 10px; }
   .pdf-actions-below { width: 100%; gap: 8px; }
   .pdf-actions-below a { flex: 1; min-width: 0; }
 }
