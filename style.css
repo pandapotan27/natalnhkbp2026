@@ -656,3 +656,35 @@ body { background: linear-gradient(180deg, #f2faff 0%, #fbfdfe 36%, #f4faff 100%
   .pdf-actions-below { width: 100%; gap: 8px; }
   .pdf-actions-below a { flex: 1; min-width: 0; }
 }
+
+
+/* Informasi lokasi dan jam photobooth */
+.photobooth-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 22px 0 0;
+    padding: 22px 25px;
+    border: 1px solid #cfe4ec;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #eaf6fa 0%, #f8fcfd 65%, #fff 100%);
+    box-shadow: 0 10px 28px rgba(25, 55, 74, .06);
+}
+.photobooth-info-icon {
+    width: 58px; height: 58px; flex: 0 0 58px;
+    display: grid; place-items: center;
+    border-radius: 16px; background: #d8edf5; font-size: 27px;
+}
+.photobooth-info-copy { min-width: 0; }
+.photobooth-info-kicker { color: #7797a5; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
+.photobooth-info h3 { margin: 5px 0 4px; color: #19374a; font: 600 22px var(--serif); }
+.photobooth-info p { margin: 0; color: #71808a; font-size: 11px; line-height: 1.6; }
+.photobooth-info-meta { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 13px; }
+.photobooth-info-meta span { display: grid; gap: 4px; color: #294757; font-size: 11px; font-weight: 600; }
+.photobooth-info-meta b { color: #8aa3ad; font-size: 8px; letter-spacing: .14em; }
+@media (max-width: 640px) {
+    .photobooth-info { align-items: flex-start; gap: 13px; padding: 17px; border-radius: 15px; }
+    .photobooth-info-icon { width: 45px; height: 45px; flex-basis: 45px; border-radius: 12px; font-size: 22px; }
+    .photobooth-info h3 { font-size: 19px; }
+    .photobooth-info-meta { gap: 14px 20px; }
+}
