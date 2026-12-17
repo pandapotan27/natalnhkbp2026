@@ -1,6 +1,6 @@
 // ================== PENGATURAN LINK ==================
 const LINKS = {
-    softfilePhotobooth: "#",
+    softfilePhotobooth: "https://drive.google.com/drive/folders/1aZO2Gs-plfKAIguS0CuxaiqUNmgA2jlR",
     instagram: "https://www.instagram.com/nhkbp.purwakarta/",
     tiktok: "https://www.tiktok.com/@nhkbp.purwakarta"
 };
