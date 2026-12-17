@@ -225,6 +225,15 @@
                 <a class="link-card silver" id="afterMovieLink" href="https://drive.google.com/drive/folders/1aZO2Gs-plfKAIguS0CuxaiqUNmgA2jlR" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span><b>Dokumentasi Hari H</b><small>Foto dan video perayaan Natal</small></span><i>↗</i></a>
                 <a class="link-card dark" id="photoboothLink" href="https://drive.google.com/drive/folders/1aZO2Gs-plfKAIguS0CuxaiqUNmgA2jlR" target="_blank" rel="noopener noreferrer"><span class="link-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><span><b>Softfile Photobooth</b><small>Buka tautan softfile photobooth</small></span><i>↗</i></a>
             </div>
+            <div class="photobooth-info" role="note" aria-label="Informasi photobooth Natal">
+                <div class="photobooth-info-icon" aria-hidden="true">📸</div>
+                <div class="photobooth-info-copy">
+                    <span class="photobooth-info-kicker">ABADIKAN MOMEN NATAL</span>
+                    <h3>Photobooth Natal 2026</h3>
+                    <p>Yuk, abadikan momen Natal bersama keluarga dan teman-teman!</p>
+                    <div class="photobooth-info-meta"><span><b>LOKASI</b>Depan pintu masuk gedung</span><span><b>BUKA</b>Mulai pukul 20.00 WIB</span></div>
+                </div>
+            </div>
             <p class="documentation-note">Dokumentasi foto, video, dan photobooth akan tersedia maksimal H+3 Natal.</p>
         </section>
         <section class="paper-section section-wrap" id="kertas">
@@ -289,8 +298,8 @@
 
 <script>
 (function () {
-    // MODE TEST: ubah ke 2026-12-19T18:00:00+07:00 setelah pengujian selesai.
-    const targetDate = new Date("2026-12-17T23:05:00+07:00").getTime();
+    // Hitung mundur menuju hari perayaan Natal.
+    const targetDate = new Date("2026-12-19T18:00:00+07:00").getTime();
     const countdownEl = document.getElementById("countdown");
     const hoursEl = document.getElementById("countdownHours");
     const minutesEl = document.getElementById("countdownMinutes");
