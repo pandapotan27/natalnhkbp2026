@@ -35,12 +35,12 @@ const committees = [{
     {
         division: "Seksi Konsumsi dan Kewirausahaan",
         coordinator: "Jessica Sitorus",
-        members: ["Arga Sitorus", "Esra Silaban", "Melenia Marpaung", "Nirin Nadeak"]
+        members: ["Arga Sitorus", "Esra Silaban", "Melenia Marpaung", "Nirin Nadeak","Roganda Sitohang"]
     },
     {
         division: "Seksi Logistik & Akomodasi",
         coordinator: "Richard Silaban",
-        members: ["Agung Sihotang", "Daniel Silaban", "Doni Tobing", "Laurensius Sianipar"]
+        members: ["Agung Sihotang", "Daniel Silaban", "Doni Tobing", "Laurensius Sianipar", "Simon Trido"]
     }
 ];
 
