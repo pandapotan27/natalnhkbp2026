@@ -82,8 +82,10 @@
                 <div class="pdf-label"><span class="pdf-badge">PDF</span><span><b>Acara Natal Naposo Bulung</b><small>HKBP Purwakarta Resort Purwakarta · 7 halaman</small></span></div>
                 <div class="pdf-actions"><a href="assets/kertas-acara-natal-2026.pdf" target="_blank" rel="noopener">Buka penuh ↗</a><a class="download-link" href="assets/kertas-acara-natal-2026.pdf" download>&#8595; Unduh PDF</a></div>
             </div>
-            <div class="pdf-viewer"><iframe src="assets/kertas-acara-natal-2026.pdf#view=FitH" title="Kertas Acara Natal NHKBP Purwakarta 2026"></iframe></div>
-            <p class="pdf-note">Jika PDF tidak tampil di browser HP, gunakan tombol "Buka penuh" untuk membacanya.</p>
+            <div class="pdf-viewer pdfjs-viewer" id="pdfViewer" aria-label="Pratinjau Kertas Acara Natal">
+                <div class="pdf-loading" id="pdfLoading">Memuat kertas acara...</div>
+            </div>
+            <p class="pdf-note">Geser ke bawah untuk membaca seluruh halaman kertas acara.</p>
         </section>
         <section class="visit-section section-wrap" id="kunjungan">
             <div class="section-title">
@@ -128,9 +130,64 @@
     </main>
     <footer class="footer"><img src="assets/logo-nhkbp-purwakarta.png" alt="Logo NHKBP Purwakarta">
         <p>Terang di Tengah Kegelapan</p><span>YOHANES 1:5 · NATAL NHKBP PURWAKARTA 2026</span>
-        <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta/" target="_blank" aria-label="Instagram">&#9678; Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta" target="_blank" aria-label="TikTok">&#9835; TikTok</a></div><small>© 2026 NHKBP PURWAKARTA. ALL RIGHTS RESERVED.</small></footer>
+        <div class="social-links"><a href="https://www.instagram.com/nhkbp.purwakarta?jplx=MWJkaXQxMW9oeXZtMw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#9678; Instagram</a><a href="https://www.tiktok.com/@nhkbp.purwakarta?_r=1&amp;_t=ZS-9CIY8cGSQDP" target="_blank" rel="noopener noreferrer" aria-label="TikTok">&#9835; TikTok</a></div><small>© 2026 NHKBP PURWAKARTA. ALL RIGHTS RESERVED.</small></footer>
 
     <script src="script.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  const pdfUrl = "assets/kertas-acara-natal-2026.pdf";
+  const viewer = document.getElementById("pdfViewer");
+  const loading = document.getElementById("pdfLoading");
+  if (!viewer || !window.pdfjsLib) {
+    if (loading) loading.textContent = "Pratinjau PDF gagal dimuat. Silakan gunakan tombol Unduh PDF.";
+    return;
+  }
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  pdfjsLib.getDocument(pdfUrl).promise.then(async function (pdf) {
+    if (loading) loading.remove();
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      const baseViewport = page.getViewport({ scale: 1 });
+      const availableWidth = Math.max(280, viewer.clientWidth - 24);
+      const scale = availableWidth / baseViewport.width;
+      const viewport = page.getViewport({ scale: scale });
+
+      const pageWrap = document.createElement("div");
+      pageWrap.className = "pdf-page";
+      pageWrap.setAttribute("aria-label", "Halaman " + pageNumber);
+
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(viewport.width * pixelRatio);
+      canvas.height = Math.floor(viewport.height * pixelRatio);
+      canvas.style.width = viewport.width + "px";
+      canvas.style.height = viewport.height + "px";
+
+      pageWrap.appendChild(canvas);
+      viewer.appendChild(pageWrap);
+
+      await page.render({
+        canvasContext: context,
+        viewport: viewport,
+        transform: pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : null
+      }).promise;
+    }
+  }).catch(function (error) {
+    console.error("Gagal memuat PDF:", error);
+    if (loading) {
+      loading.textContent = "PDF tidak dapat ditampilkan. Silakan tekan Unduh PDF.";
+    }
+  });
+})();
+</script>
+
 </body>
 
 </html>
