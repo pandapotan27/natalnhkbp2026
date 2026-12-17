@@ -594,3 +594,10 @@ button, a {
     box-shadow: none !important;
     padding: 0 !important;
 }
+/* Ukuran font subtema disamakan dengan ayat Alkitab */
+.hero-subtheme,
+.subtheme-text {
+    font-size: clamp(14px, 1.2vw, 17px) !important;
+    line-height: 1.6;
+    font-weight: 400;
+}
