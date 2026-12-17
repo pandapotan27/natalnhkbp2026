@@ -620,3 +620,38 @@ button, a {
     height: 100%;
     object-fit: contain;
 }
+
+
+/* ===== FINAL UPDATE: baby blue, PDF multi-page, documentation and social icons ===== */
+:root { --blue: #e5f5fb; --blue2: #c8e7f2; }
+body { background: linear-gradient(180deg, #f2faff 0%, #fbfdfe 36%, #f4faff 100%); }
+.snow-glow.glow-a { background: radial-gradient(circle, #cfeefa 0, transparent 70%); }
+.snow-glow.glow-b { background: radial-gradient(circle, #e5f3fa 0, transparent 70%); }
+.site-header { background: rgba(242, 250, 255, .91); }
+.theme-section { background: linear-gradient(115deg, #e3f4fb, #fafdff 58%, #edf7fc); }
+.footer { background: linear-gradient(145deg, #e4f4fb, #fafdff 55%, #eaf5fb); }
+.hero-subtheme { margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+.hero-subtheme .subtheme-label, .hero-subtheme p { text-align: center !important; }
+.pdf-viewer.pdfjs-viewer {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  width: 100%; height: auto !important; min-height: 0 !important;
+  max-height: none !important; overflow: visible !important;
+  padding: 16px; background: #eaf3f7; border: 1px solid #dce7eb;
+  border-radius: 0 0 16px 16px;
+}
+.pdfjs-viewer .pdf-page {
+  width: 100%; display: flex; justify-content: center; overflow: visible;
+  background: #fff; box-shadow: 0 5px 18px rgba(25,55,74,.12);
+}
+.pdfjs-viewer .pdf-page canvas { display: block; max-width: 100%; height: auto !important; }
+.pdf-actions-below { display: flex; justify-content: center; gap: 12px; margin: 18px auto 0; }
+.pdf-actions-below a { min-width: 150px; text-align: center; }
+.documentation-note { margin: 12px 2px 0; color: #71808a; font-size: 11px; line-height: 1.7; text-align: center; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.social-links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.social-links svg .social-dot { fill: currentColor; stroke: none; }
+@media (max-width: 640px) {
+  .pdf-viewer.pdfjs-viewer { padding: 8px; gap: 10px; }
+  .pdf-actions-below { width: 100%; gap: 8px; }
+  .pdf-actions-below a { flex: 1; min-width: 0; }
+}
