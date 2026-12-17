@@ -584,3 +584,13 @@ button, a {
     font-weight: 700;
     color: #263b50;
 }
+/* Hilangkan lingkaran/background di belakang logo loading */
+.loader-logo,
+.splash-logo,
+.loading-logo {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
